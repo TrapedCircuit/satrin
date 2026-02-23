@@ -1,0 +1,85 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                SELECT latest_px, quote_px, volume, buy_volume, sell_volume,\n                       txns, buy_txns, sell_txns, makers, buyers, sellers\n                FROM perp_statistic\n                WHERE network = $1 AND exchange = $2 AND perp_id = $3 AND timeframe = $4 AND is_current = true\n                ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "latest_px",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 1,
+        "name": "quote_px",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 2,
+        "name": "volume",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 3,
+        "name": "buy_volume",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 4,
+        "name": "sell_volume",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 5,
+        "name": "txns",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "buy_txns",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 7,
+        "name": "sell_txns",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 8,
+        "name": "makers",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 9,
+        "name": "buyers",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 10,
+        "name": "sellers",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "152cb095bb24e18ba38c22443f15a7e938010b067710643514038ee72617eb53"
+}

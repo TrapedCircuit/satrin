@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                INSERT INTO perp (network, exchange, pool_id, base_id, base_symbol, quote_id, quote_symbol, max_leverage, only_isolated, funding_interval, sz_decimals, created_at, updated_at, creator, additional_info)\n                VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)\n                ON CONFLICT (network, exchange, pool_id) DO UPDATE SET\n                    base_id = EXCLUDED.base_id, base_symbol = EXCLUDED.base_symbol,\n                    quote_id = EXCLUDED.quote_id, quote_symbol = EXCLUDED.quote_symbol,\n                    max_leverage = EXCLUDED.max_leverage, only_isolated = EXCLUDED.only_isolated,\n                    funding_interval = EXCLUDED.funding_interval, sz_decimals = EXCLUDED.sz_decimals,\n                    updated_at = $13, creator = EXCLUDED.creator,\n                    additional_info = EXCLUDED.additional_info\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Int8",
+        "Bool",
+        "Varchar",
+        "Int2",
+        "Int8",
+        "Int8",
+        "Varchar",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0fcb4ebb45370f09402cce247499ef2d77fae995165faebcea802aa238c3a28e"
+}

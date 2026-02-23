@@ -1,0 +1,42 @@
+[package]
+name = "satrin-indexer"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+# EVM
+alloy = { workspace = true, features = [
+    "provider-ws",
+    "rpc-types",
+    "contract",
+] }
+uniswap-v3-sdk = { workspace = true }
+
+tokio = { workspace = true }
+axum = { workspace = true, features = ["macros"] }
+reqwest = { workspace = true }
+serde = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+anyhow = { workspace = true }
+dotenv = { workspace = true }
+backon = { workspace = true }
+rust_decimal = { workspace = true }
+num-traits = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+quick_cache = { workspace = true }
+bigdecimal = { workspace = true }
+async-trait = { workspace = true }
+
+[dependencies.satrin-core]
+path = "../core"
+default-features = false
+features = ["datahub", "hyperliquid", "lighter", "coinmarketcap"]
+
+[dev-dependencies]
+rusty-hook.workspace = true
+
+[[bin]]
+name = "indexer"
+path = "src/main.rs"

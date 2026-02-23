@@ -1,0 +1,59 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                SELECT chain, name, description, leader, vault_address, additional_info, create_time\n                FROM vault\n                WHERE chain = $1 AND vault_address = $2\n                ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "chain",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "description",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "leader",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "vault_address",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "additional_info",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 6,
+        "name": "create_time",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "5d84d1e9f4d66af8ac8d18afd742c1d48484f6ba4a89fc243c7a1c3327ea6466"
+}

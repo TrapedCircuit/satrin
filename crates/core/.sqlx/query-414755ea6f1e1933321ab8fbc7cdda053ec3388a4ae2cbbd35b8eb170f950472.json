@@ -1,0 +1,32 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                INSERT INTO trade (network, exchange, pool_id, tid, tx_hash, px, quote_px, sz, volume, base, quote, trader, maker, taker, side, fee, fee_token, block_number, timestamp_millis)\n                VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19)\n                ON CONFLICT (network, exchange, pool_id, tid) DO UPDATE SET\n                    tx_hash = EXCLUDED.tx_hash, px = EXCLUDED.px, quote_px = EXCLUDED.quote_px, sz = EXCLUDED.sz,\n                    volume = EXCLUDED.volume, base = EXCLUDED.base, quote = EXCLUDED.quote,\n                    trader = EXCLUDED.trader, maker = EXCLUDED.maker, taker = EXCLUDED.taker,\n                    side = EXCLUDED.side, fee = EXCLUDED.fee, fee_token = EXCLUDED.fee_token,\n                    block_number = EXCLUDED.block_number, timestamp_millis = EXCLUDED.timestamp_millis\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Numeric",
+        "Numeric",
+        "Numeric",
+        "Numeric",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Int2",
+        "Numeric",
+        "Varchar",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "414755ea6f1e1933321ab8fbc7cdda053ec3388a4ae2cbbd35b8eb170f950472"
+}

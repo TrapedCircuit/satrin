@@ -1,0 +1,97 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                SELECT network, exchange, perp_id, user_address, base, quote, size, entry_px, leverage, margin_mode, liq_px, funding, updated_at\n                FROM perp_position\n                WHERE network = $1 AND exchange = $2 AND perp_id = $3 AND user_address = $4\n                ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "network",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "exchange",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "perp_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "user_address",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "base",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "quote",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "size",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 7,
+        "name": "entry_px",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 8,
+        "name": "leverage",
+        "type_info": "Int2"
+      },
+      {
+        "ordinal": 9,
+        "name": "margin_mode",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 10,
+        "name": "liq_px",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 11,
+        "name": "funding",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 12,
+        "name": "updated_at",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "7aa7494c67bf27428c53b6aeba6b11b2319ff131edb98f062627473be1d2e6fe"
+}

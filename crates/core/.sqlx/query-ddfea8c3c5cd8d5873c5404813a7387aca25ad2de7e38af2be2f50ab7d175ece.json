@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                UPDATE perp_asset\n                SET image_url = $3, updated_at = $4\n                WHERE network = $1 AND asset_id = $2\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Varchar",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ddfea8c3c5cd8d5873c5404813a7387aca25ad2de7e38af2be2f50ab7d175ece"
+}

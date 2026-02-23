@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO user_activity (id, user_address, tx_hash, network, exchange, created_at, event_type, event)\n                   VALUES ($1, $2, $3, $4, $5, $6, $7, $8)\n                   ON CONFLICT (id) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Int8",
+        "Varchar",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2908fd8df64ef9993c349d40851906478d6119a203974fc111c4f6aad5aff5ad"
+}

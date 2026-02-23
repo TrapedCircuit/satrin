@@ -1,0 +1,107 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n                    network, exchange, pool_id,\n                    base_id, base_symbol, quote_id, quote_symbol,\n                    max_leverage, only_isolated, funding_interval, sz_decimals,\n                    created_at, updated_at, creator, additional_info\n                FROM perp WHERE network = $1 AND pool_id = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "network",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "exchange",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "pool_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "base_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "base_symbol",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 5,
+        "name": "quote_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 6,
+        "name": "quote_symbol",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 7,
+        "name": "max_leverage",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 8,
+        "name": "only_isolated",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 9,
+        "name": "funding_interval",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 10,
+        "name": "sz_decimals",
+        "type_info": "Int2"
+      },
+      {
+        "ordinal": 11,
+        "name": "created_at",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 12,
+        "name": "updated_at",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 13,
+        "name": "creator",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 14,
+        "name": "additional_info",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "a395187e9cb4c1eef88224bd4765274222c33f63d6d4ab06bb3d1d449d33a370"
+}

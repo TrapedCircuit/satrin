@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                INSERT INTO pg_kv (prefix, key, value)\n                VALUES ($1, $2, $3)\n                ON CONFLICT (prefix, key)\n                DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Varchar",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "08fe2ae1b25edc85156555994c0628bbf040f6c2978605a934eb5c0b4d716610"
+}

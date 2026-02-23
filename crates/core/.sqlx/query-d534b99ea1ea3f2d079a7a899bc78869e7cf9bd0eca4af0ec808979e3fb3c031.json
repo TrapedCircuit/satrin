@@ -1,0 +1,95 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                        SELECT network, asset_id, name, symbol, decimals,\n                               circulating_supply, total_supply, created_at, updated_at,\n                               creator, image_url, asset_class, additional_info\n                        FROM perp_asset\n                        WHERE network = $1 AND asset_class = $2\n                        ORDER BY asset_id\n                        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "network",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "asset_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "symbol",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "decimals",
+        "type_info": "Int2"
+      },
+      {
+        "ordinal": 5,
+        "name": "circulating_supply",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 6,
+        "name": "total_supply",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 7,
+        "name": "created_at",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 8,
+        "name": "updated_at",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 9,
+        "name": "creator",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 10,
+        "name": "image_url",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 11,
+        "name": "asset_class",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 12,
+        "name": "additional_info",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "d534b99ea1ea3f2d079a7a899bc78869e7cf9bd0eca4af0ec808979e3fb3c031"
+}

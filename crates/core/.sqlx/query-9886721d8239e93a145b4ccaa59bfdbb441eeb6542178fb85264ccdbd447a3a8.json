@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                INSERT INTO perp_asset (network, asset_id, name, symbol, decimals, circulating_supply, total_supply, created_at, updated_at, creator, image_url, asset_class, additional_info)\n                VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)\n                ON CONFLICT (network, asset_id) DO UPDATE SET\n                    name = EXCLUDED.name, symbol = EXCLUDED.symbol, decimals = EXCLUDED.decimals,\n                    circulating_supply = EXCLUDED.circulating_supply, total_supply = EXCLUDED.total_supply,\n                    updated_at = $9, creator = EXCLUDED.creator, image_url = EXCLUDED.image_url,\n                    asset_class = EXCLUDED.asset_class, additional_info = EXCLUDED.additional_info\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Int2",
+        "Numeric",
+        "Numeric",
+        "Int8",
+        "Int8",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9886721d8239e93a145b4ccaa59bfdbb441eeb6542178fb85264ccdbd447a3a8"
+}

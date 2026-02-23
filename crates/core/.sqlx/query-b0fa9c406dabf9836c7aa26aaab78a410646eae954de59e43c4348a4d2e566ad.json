@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                DELETE FROM pg_kv\n                WHERE prefix = $1 AND key = $2\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b0fa9c406dabf9836c7aa26aaab78a410646eae954de59e43c4348a4d2e566ad"
+}

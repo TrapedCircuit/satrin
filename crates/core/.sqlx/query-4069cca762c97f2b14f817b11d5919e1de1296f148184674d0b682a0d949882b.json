@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                DELETE FROM perp_position\n                WHERE network = $1 AND exchange = $2 AND perp_id = $3 AND user_address = $4\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4069cca762c97f2b14f817b11d5919e1de1296f148184674d0b682a0d949882b"
+}

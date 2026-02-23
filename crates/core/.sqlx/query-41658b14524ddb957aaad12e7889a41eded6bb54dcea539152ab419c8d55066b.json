@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                DELETE FROM vault\n                WHERE chain = $1 AND vault_address = $2\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "41658b14524ddb957aaad12e7889a41eded6bb54dcea539152ab419c8d55066b"
+}

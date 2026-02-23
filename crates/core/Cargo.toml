@@ -1,0 +1,93 @@
+[package]
+name = "satrin-core"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = ["full"]
+full = ["embeded", "datahub", "providers", "clique-wallet"]
+
+datahub = ["sqlx", "clickhouse", "rdkafka", "redis", "tokio", "ciborium", "futures"]
+embeded = ["rocksdb", "sha2", "parking_lot", "bincode", "datahub"]
+providers = [
+    "solana",
+    "hyperliquid",
+    "hyperevm",
+    "lighter",
+    "coinmarketcap",
+    "coingecko",
+    "coinglass",
+    "solscan",
+]
+
+# Chain Providers
+solana = ["solana-sdk", "solana-signature", "solana-client"]
+hyperliquid = ["alloy", "reqwest", "tokio", "yawc", "futures", "backon"]
+hyperevm = ["alloy", "tokio", "backon"]
+lighter = ["alloy", "reqwest", "tokio", "yawc", "futures", "backon"]
+
+# Third-party API clients
+coinmarketcap = ["cmc", "rand", "backon", "reqwest"]
+coingecko = ["dep:coingecko", "backon", "reqwest"]
+coinglass = ["alloy", "reqwest"]
+solscan = ["reqwest", "tokio"]
+
+# External Features
+clique-wallet = ["dep:wallet-lib", "quick_cache"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+serde_with = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+bigdecimal = { workspace = true }
+itertools = { workspace = true }
+slab = { workspace = true }
+rustls = { workspace = true }
+chrono = { workspace = true }
+num-traits = { workspace = true }
+uuid = { workspace = true }
+
+
+# Superstack Storage
+rocksdb = { workspace = true, optional = true }
+sha2 = { workspace = true, optional = true }
+parking_lot = { workspace = true, optional = true }
+bincode = { workspace = true, optional = true }
+sqlx = { workspace = true, optional = true }
+clickhouse = { workspace = true, optional = true }
+rdkafka = { workspace = true, optional = true }
+redis = { workspace = true, optional = true }
+tokio = { workspace = true, optional = true }
+ciborium = { workspace = true, optional = true }
+quick_cache = { workspace = true, optional = true }
+
+# Network
+alloy = { workspace = true, optional = true, default-features = false, features = [
+    "rpc-types",
+    "contract",
+    "sol-types",
+] }
+solana-sdk = { workspace = true, optional = true }
+solana-signature = { workspace = true, optional = true }
+solana-client = { workspace = true, optional = true, default-features = false }
+reqwest = { workspace = true, optional = true }
+yawc = { workspace = true, optional = true }
+futures = { workspace = true, optional = true }
+backon = { workspace = true, optional = true }
+
+# Third-party API clients
+cmc = { workspace = true, optional = true }
+coingecko = { workspace = true, optional = true }
+rand = { workspace = true, optional = true }
+
+# Superstack External Libraries
+wallet-lib = { git = "https://github.com/k4-trading/wallet-lib", default-features = false, optional = true }
+zkvm-merkle-btree = { git = "https://github.com/TrapedCircuit/zk-merkle-btree", default-features = false, optional = true }
+
+[dev-dependencies]
+dotenv = { workspace = true }
+rusty-hook = { workspace = true }

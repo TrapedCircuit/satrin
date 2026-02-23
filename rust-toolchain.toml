@@ -1,0 +1,3 @@
+[toolchain]
+# Make sure to keep this in sync with the CI in .github/actions/setup/actions.yml
+channel = "nightly-2025-12-01"

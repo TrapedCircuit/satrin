@@ -1,0 +1,89 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n                    network, token_id, name, symbol, decimals,\n                    circulating_supply, total_supply, created_at, updated_at, creator,\n                    image_url, additional_info\n                FROM token WHERE network = $1 AND token_id = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "network",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "token_id",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "symbol",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "decimals",
+        "type_info": "Int2"
+      },
+      {
+        "ordinal": 5,
+        "name": "circulating_supply",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 6,
+        "name": "total_supply",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 7,
+        "name": "created_at",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 8,
+        "name": "updated_at",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 9,
+        "name": "creator",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 10,
+        "name": "image_url",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 11,
+        "name": "additional_info",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "86096da3821f1ab49e31756135beba5873e9070f87d683d8011c6d21096207d1"
+}

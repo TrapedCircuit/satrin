@@ -1,0 +1,25 @@
+[package]
+name = "satrin-aggregator"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+tokio = { workspace = true }
+axum = { workspace = true }
+tracing = { workspace = true }
+anyhow = { workspace = true }
+dotenv = { workspace = true }
+chrono = { workspace = true }
+serde = { workspace = true }
+
+[dependencies.satrin-core]
+path = "../core"
+default-features = false
+features = ["datahub", "hyperliquid"]
+
+[dev-dependencies]
+rusty-hook.workspace = true
+
+[[bin]]
+name = "aggregator"
+path = "src/main.rs"

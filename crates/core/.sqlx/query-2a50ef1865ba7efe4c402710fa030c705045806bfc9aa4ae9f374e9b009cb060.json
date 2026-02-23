@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                INSERT INTO vault (chain, name, description, leader, vault_address, additional_info, create_time)\n                VALUES ($1, $2, $3, $4, $5, $6, $7)\n                ON CONFLICT (chain, vault_address) DO UPDATE SET\n                    name = EXCLUDED.name, description = EXCLUDED.description,\n                    leader = EXCLUDED.leader, additional_info = EXCLUDED.additional_info,\n                    create_time = EXCLUDED.create_time\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Varchar",
+        "Varchar",
+        "Text",
+        "Varchar",
+        "Varchar",
+        "Jsonb",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2a50ef1865ba7efe4c402710fa030c705045806bfc9aa4ae9f374e9b009cb060"
+}

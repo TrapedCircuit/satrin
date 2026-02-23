@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                INSERT INTO pool (network, exchange, pool_id, base_id, base_symbol, quote_id, quote_symbol, created_at, updated_at, creator, additional_info)\n                VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)\n                ON CONFLICT (network, exchange, pool_id) DO UPDATE SET\n                    base_id = EXCLUDED.base_id, base_symbol = EXCLUDED.base_symbol,\n                    quote_id = EXCLUDED.quote_id, quote_symbol = EXCLUDED.quote_symbol,\n                    updated_at = $9, creator = EXCLUDED.creator,\n                    additional_info = EXCLUDED.additional_info\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Int8",
+        "Int8",
+        "Varchar",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "37c63b9b7e22444ae6f6e180d82caa2862647c779698c993c8dc0030850a36e4"
+}

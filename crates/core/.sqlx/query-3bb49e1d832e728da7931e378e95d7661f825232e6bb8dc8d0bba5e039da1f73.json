@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                INSERT INTO token (network, token_id, name, symbol, decimals, circulating_supply, total_supply, created_at, updated_at, creator, image_url, additional_info)\n                VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)\n                ON CONFLICT (network, token_id) DO UPDATE SET\n                    name = EXCLUDED.name, symbol = EXCLUDED.symbol, decimals = EXCLUDED.decimals,\n                    circulating_supply = EXCLUDED.circulating_supply, total_supply = EXCLUDED.total_supply,\n                    updated_at = $9, creator = EXCLUDED.creator, image_url = EXCLUDED.image_url, additional_info = EXCLUDED.additional_info\n                ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Int2",
+        "Numeric",
+        "Numeric",
+        "Int8",
+        "Int8",
+        "Varchar",
+        "Varchar",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3bb49e1d832e728da7931e378e95d7661f825232e6bb8dc8d0bba5e039da1f73"
+}

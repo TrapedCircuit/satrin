@@ -1,0 +1,39 @@
+[package]
+name = "satrin-hypurr"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+alloy = { workspace = true }
+anyhow = { workspace = true }
+axum = { workspace = true }
+bigdecimal = { workspace = true }
+chrono = { workspace = true }
+dotenv = { workspace = true }
+redis = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+tracing = { workspace = true }
+simd-json = { workspace = true }
+
+rmpv = { workspace = true }
+notify = { workspace = true }
+memchr = { workspace = true }
+
+[target.'cfg(not(target_env = "msvc"))'.dependencies]
+tikv-jemallocator = { workspace = true }
+
+[dependencies.satrin-core]
+path = "../core"
+default-features = false
+features = ["datahub", "hyperliquid", "embeded", "clique-wallet", "coinglass"]
+
+[dev-dependencies]
+rusty-hook = { workspace = true }
+tempfile = { workspace = true }
+
+[[bin]]
+name = "hypurr"
+path = "src/main.rs"

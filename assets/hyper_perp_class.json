@@ -1,0 +1,51 @@
+{
+    "stocks": [
+        "XYZ100",
+        "TSLA",
+        "MSTR",
+        "GOOGL",
+        "NVDA",
+        "AMZN",
+        "COIN",
+        "PLTR",
+        "HOOD",
+        "AAPL",
+        "AMD",
+        "ORCL",
+        "META",
+        "MSFT",
+        "INTC",
+        "CRCL",
+        "MU",
+        "MAG7",
+        "NFLX",
+        "SNDK",
+        "COST",
+        "LLY",
+        "SKHX",
+        "TSM",
+        "RIVN",
+        "BABA",
+        "ANTHROPIC",
+        "SPACEX",
+        "OPENAI",
+        "SEMIS",
+        "ROBOT",
+        "USTECH",
+        "US500",
+        "SMALL2000"
+    ],
+    "commodities": [
+        "SILVER",
+        "GOLD",
+        "PAX",
+        "CL",
+        "OIL",
+        "GAS",
+        "COPPER"
+    ],
+    "forex": [
+        "EUR",
+        "JPY"
+    ]
+}

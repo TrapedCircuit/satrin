@@ -1,0 +1,5 @@
+[hooks]
+pre-commit = "export SQLX_OFFLINE=true && cargo +nightly fmt --all -- --check && cargo clippy --workspace --all-targets --all-features"
+
+[logging]
+verbose = true
